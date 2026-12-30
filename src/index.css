@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0b0b0b;
+    color: #f1f1f1;
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', 'Inter', system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0b0b0b;
+    color: #f1f1f1;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+    color: #a7a9ac;
+  }
+
+  section[id] {
+    scroll-margin-top: 96px;
+  }
+
+  /* Custom subtle dark scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0b0b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #292b2e;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a3d42;
+  }
+}
+
+@layer components {
+  .surface-card {
+    @apply bg-charcoal border border-hairline rounded-2xl transition-colors duration-300;
+  }
+  .surface-card:hover {
+    @apply bg-elevated border-[#3d4045];
+  }
+
+  .pill-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-charcoal px-5 py-2.5 text-sm font-medium text-softWhite transition-all duration-200 hover:bg-hoverSurface hover:border-[#4a4d52] focus:outline-none focus-visible:ring-2 focus-visible:ring-cement/50 active:scale-[0.98];
+  }
+
+  .pill-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cement/40 bg-elevated px-6 py-3 text-sm font-semibold text-softWhite transition-all duration-200 hover:bg-hoverSurface hover:border-cementLight/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-cement/50 active:scale-[0.98];
+  }
+
+  .section-container {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-spacing {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .section-eyebrow {
+    @apply font-heading text-xs font-medium uppercase tracking-[0.22em] text-mutedGray;
+  }
+
+  .section-title {
+    @apply mt-2 font-heading text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-cement leading-tight;
+  }
+}
+
+/* Subtle monochromatic wave texture for footer */
+.footer-smoke {
+  background:
+    radial-gradient(60% 80% at 15% 100%, rgba(167, 169, 172, 0.06) 0%, transparent 65%),
+    radial-gradient(55% 70% at 85% 95%, rgba(146, 149, 156, 0.055) 0%, transparent 65%),
+    radial-gradient(45% 55% at 50% 60%, rgba(184, 186, 189, 0.035) 0%, transparent 70%);
+}
